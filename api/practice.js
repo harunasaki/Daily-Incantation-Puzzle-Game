@@ -1,0 +1,1 @@
+const crypto=require("node:crypto");const {getWords,makeToken}=require("../lib/words");module.exports=(req,res)=>{try{const w=getWords();res.setHeader("Cache-Control","no-store");res.status(200).json({puzzleId:makeToken("p",crypto.randomUUID(),crypto.randomInt(w.length))})}catch(e){res.status(500).json({error:e.message})}};
