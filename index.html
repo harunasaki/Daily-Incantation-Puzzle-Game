@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Incantation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap">
+<style>
+:root{--bg:#ffffff;--panel:#ffffff;--ink:#231c4a;--muted:#6c6690;--edge:#d4d0e6;--ok:#1f9a86;--near:#d9962b;--miss:#8b86a8;--key:#ebe8f6;--accent:#4b3bb0;--glow:rgba(75,59,176,.25);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center}
+.app{width:100%;max-width:480px;flex:1;display:flex;flex-direction:column;padding:8px 12px 0;min-height:0}
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 10px}
+h1{font:italic 600 28px/1 "Cormorant Garamond",Georgia,serif;margin:0;letter-spacing:.3px}
+.hb{display:flex;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.ib{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:7px 12px;font-size:14px}
+.ib:focus-visible,.k:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sub{color:var(--muted);font-size:14px;text-align:center;min-height:21px;margin:0 0 8px}
+.board{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(100%,320px);margin:0 auto 10px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.t{aspect-ratio:1;border:2px solid var(--edge);border-radius:8px;display:grid;place-items:center;font:600 28px "Cormorant Garamond",Georgia,serif;text-transform:uppercase;background:var(--panel)}
+.t.f{border-color:var(--muted)}
+.t.ok,.t.near,.t.miss{color:#fff;border-color:transparent}
+.t.ok{background:var(--ok)}.t.near{background:var(--near)}.t.miss{background:var(--miss)}
+.row.go .t{animation:flip .45s ease var(--d,0s) both}.row.win .t{animation:flip .45s ease var(--d,0s) both,bounce .5s ease calc(.9s + var(--d,0s))}.t.pop{animation:pop .12s ease}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:none}}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tools{display:flex;justify-content:center;gap:8px;margin-bottom:10px}
+.kb{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-bottom:8px}
+.kr{display:flex;gap:5px;justify-content:center}
+.k{flex:1;max-width:42px;height:50px;border:0;border-radius:8px;background:var(--key);font-weight:600;font-size:15px;text-transform:uppercase;padding:0}
+.k.w{flex:1.5;max-width:64px;font-size:12px}
+.k.ok{background:var(--ok);color:#fff}.k.near{background:var(--near);color:#fff}.k.miss{background:var(--miss);color:#fff;opacity:.7}
+.ad{height:50px;width:100%;max-width:480px;border-top:1px dashed var(--edge);display:grid;place-items:center;color:var(--muted);font-size:12px;background:var(--panel)}
+.btn{background:var(--accent);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--edge)}
+.ov{position:fixed;inset:0;background:rgba(10,8,30,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov.on{display:flex}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:20px;width:100%;max-width:420px;max-height:85vh;overflow:auto;text-align:center}
+.spell{font:italic 600 44px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--accent);margin:6px 0 4px;text-shadow:0 0 22px var(--glow)}
+.entry{color:var(--muted);margin:0 0 14px}
+.stats{display:flex;justify-content:space-around;margin:12px 0 16px}
+.stats b{display:block;font-size:24px}.stats span{font-size:13px;color:var(--muted)}
+.acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.book{display:grid;gap:8px;text-align:left;margin:12px 0}
+.sp{border:1px solid var(--edge);border-radius:10px;padding:8px 12px}
+.sp b{font:italic 600 20px "Cormorant Garamond",Georgia,serif}
+.sp.lock{opacity:.5}.sp small{display:block;color:var(--muted)}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.toast.on{opacity:1}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle,rgba(75,59,176,.16) 0 2px,transparent 3px),radial-gradient(circle,rgba(217,150,43,.24) 0 1.5px,transparent 2.5px),radial-gradient(circle,rgba(31,154,134,.16) 0 2px,transparent 3px);background-size:90px 90px,140px 140px,210px 210px;background-position:0 0,40px 70px,100px 30px;animation:drift 60s linear infinite}
+.app,.ad{position:relative;z-index:1}
+h1{background:linear-gradient(100deg,var(--ink) 30%,var(--accent) 50%,var(--ink) 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s ease-in-out infinite}
+.k{transition:transform .08s,background .3s}.k:active{transform:scale(.92)}
+.ov.on{animation:fade .2s ease}.card{animation:rise .3s ease}.spell{animation:pulse 3s ease-in-out infinite}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes bounce{0%,100%{transform:none}40%{transform:translateY(-14px)}70%{transform:translateY(2px)}}
+@keyframes drift{to{background-position:0 -90px,40px -70px,100px -180px}}
+@keyframes shimmer{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes pulse{50%{text-shadow:0 0 32px var(--glow),0 0 4px var(--glow)}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Daily Incantation</h1>
+    <div class="hb"><button class="ib" id="bookBtn">Spellbook</button><button class="ib" id="helpBtn">How to play</button></div>
+  </header>
+  <p class="sub" id="sub"></p>
+  <div class="board" id="board" aria-label="Guess grid"></div>
+  <div class="tools"><button class="btn alt" id="hintBtn">Reveal a hint</button><button class="btn alt" id="pracBtn">Practice</button></div>
+  <div class="kb" id="kb"></div>
+</div>
+
+
+<div class="ov" id="ov"><div class="card" id="card"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>const $=id=>document.getElementById(id),KEY="daily-incantation-v2";
+const fresh=()=>({streak:0,best:0,played:0,won:0,lastWon:"",book:[],today:null});
+let st;try{st=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)))}catch(e){st=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),todayKey=dkey(new Date()),y=new Date();
+y.setDate(y.getDate()-1);const yKey=dkey(y);let g;
+async function api(path,body){const r=await fetch(path,{method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});const d=await r.json().catch(()=>({error:"Invalid server response"}));if(!r.ok)throw Error(d.error||"Request failed");return d}
+async function newGame(mode){try{const p=await api(mode==="daily"?"/api/daily":"/api/practice");if(mode==="daily"){const t=st.today&&st.today.date===todayKey?st.today:{date:todayKey,guesses:[],hint:"",done:false,won:false,counted:false};st.today=t;g={mode,i:p.puzzleId,guesses:t.guesses,hint:t.hint,done:t.done,won:t.won,cur:"",spell:t.spell,answer:t.answer}}else g={mode:"practice",i:p.puzzleId,guesses:[],hint:"",done:false,won:false,cur:""};render()}catch(e){toast(e.message);$("sub").textContent="Unable to load puzzle. Check server configuration and refresh."}}
+function render(){const b=$("board");b.innerHTML="";for(let r=0;r<6;r++){const row=document.createElement("div");row.className="row"+(r===g.animRow?(g.won?" go win":" go"):"");const gs=g.guesses[r];for(let c=0;c<5;c++){const t=document.createElement("div");t.className="t";t.style.setProperty("--d",c*.08+"s");if(gs){t.textContent=gs.word[c];t.classList.add(gs.score[c])}else if(r===g.guesses.length&&g.cur[c]){t.textContent=g.cur[c];t.classList.add("f")}row.appendChild(t)}b.appendChild(row)}$("sub").textContent=g.hint||(g.mode==="daily"?"Today’s spell: decode the hidden word in 6 tries.":"Practice mode: this one won’t affect your streak.");$("hintBtn").disabled=!!g.hint||g.done;$("hintBtn").style.opacity=(g.hint||g.done)?.5:1;g.animRow=-1;keys()}
+function keys(){const state={},rank={miss:1,near:2,ok:3};g.guesses.forEach(x=>x.score.forEach((s,i)=>{const c=x.word[i];if(!state[c]||rank[s]>rank[state[c]])state[c]=s}));const kb=$("kb");kb.innerHTML="";["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"].forEach((line,i)=>{const row=document.createElement("div");row.className="kr";if(i===2)row.appendChild(mk("Enter","Enter"));[...line].forEach(c=>row.appendChild(mk(c,c,state[c])));if(i===2)row.appendChild(mk("Del","Backspace"));kb.appendChild(row)})}
+function mk(label,val,s){const k=document.createElement("button");k.className="k"+(label.length>1?" w":"")+(s?" "+s:"");k.textContent=label;k.onclick=()=>press(val);return k}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200)}
+function press(k){if(!g||g.done||$("ov").classList.contains("on"))return;if(k==="Backspace")g.cur=g.cur.slice(0,-1);else if(k==="Enter"){submit();return}else if(/^[A-Z]$/.test(k)&&g.cur.length<5)g.cur+=k;render()}
+async function submit(){if(g.cur.length!==5){toast("Enter all 5 letters");return}const guess=g.cur;g.cur="";try{const x=await api("/api/guess",{puzzleId:g.i,guess});g.guesses.push({word:guess,score:x.score});g.animRow=g.guesses.length-1;if(x.solved||x.finished){g.done=true;g.won=x.solved;g.answer=x.answer;g.spell=x.spell||null}if(g.mode==="daily"){Object.assign(st.today,{guesses:g.guesses,hint:g.hint,done:g.done,won:g.won});}if(g.done)finish();save();render();if(g.done)setTimeout(showResult,700)}catch(e){g.cur=guess;render();toast(e.message)}}
+function finish(){if(g.won&&g.spell&&!st.book.some(x=>x.word===g.spell.word))st.book.push(g.spell);if(g.mode!=="daily"||st.today.counted)return;if(!st.today.counted){st.today.counted=true;st.played++;if(g.won){st.won++;st.streak=st.lastWon===yKey||st.lastWon===todayKey?st.streak+1:1;st.lastWon=todayKey;st.best=Math.max(st.best,st.streak)}else st.streak=0}}
+function open(h){$("card").innerHTML=h;$("ov").classList.add("on")}function close(){$("ov").classList.remove("on")}window.closeCard=close;
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showResult(){open('<p style="margin:0;color:var(--muted)">'+(g.won?"Spell unlocked":"The word was "+esc(g.answer||""))+'</p>'+(g.spell?'<div class="spell">'+esc(g.spell.name)+'</div><p class="entry">'+esc(g.spell.description)+'</p>':"")+'<div class="stats"><div><b>'+st.streak+'</b><span>Day streak</span></div><div><b>'+st.best+'</b><span>Best</span></div><div><b>'+(st.played?Math.round(st.won/st.played*100):0)+'%</b><span>Win rate</span></div></div><div class="acts"><button class="btn" onclick="showBook()">Open spellbook</button><button class="btn alt" onclick="closeCard();newGame(\'practice\')">Practice another</button></div>')}
+function showBook(){const list=st.book.map(x=>'<div class="sp"><b>'+esc(x.name)+'</b><small>'+esc(x.description)+'</small></div>').join("")||'<p class="entry">No spells unlocked yet. Solve a puzzle to collect your first spell.</p>';open('<h2 style="margin:0;font:italic 600 26px Georgia,serif">Your spellbook</h2><p class="entry">'+st.book.length+' spells collected</p><div class="book">'+list+'</div><button class="btn" onclick="closeCard()">Close</button>')}window.showBook=showBook;
+function showHelp(){open('<h2 style="margin:0 0 8px;font:italic 600 26px Georgia,serif">How to play</h2><p class="entry" style="text-align:left">Guess the hidden 5-letter word in 6 tries. Teal means the right letter in the right place. Amber means the letter is in the word but elsewhere. Grey means it isn’t in the word.<br><br>Solve it to unlock a spell for your spellbook. Play every day to grow your streak.</p><button class="btn" onclick="closeCard()">Got it</button>')}
+async function hint(){if(g.hint||g.done)return;try{const h=await api("/api/hint",{puzzleId:g.i,guesses:g.guesses.map(x=>x.word)});g.hint="Hint: letter "+(h.position+1)+" is "+h.letter+".";if(g.mode==="daily"){st.today.hint=g.hint;save()}render()}catch(e){toast(e.message)}}
+$("hintBtn").onclick=hint;$("pracBtn").onclick=()=>newGame("practice");$("bookBtn").onclick=showBook;$("helpBtn").onclick=showHelp;$("ov").addEventListener("click",e=>{if(e.target.id==="ov")close()});document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==="Enter"||e.key==="Backspace")press(e.key);else if(/^[a-zA-Z]$/.test(e.key))press(e.key.toUpperCase())});
+(async()=>{await newGame("daily");if(g&&!g.done&&!st.played&&!st.today.guesses.length)showHelp();else if(g&&g.done)setTimeout(showResult,300)})();</script>
+</body>
+</html>
