@@ -1,0 +1,152 @@
+[
+  {
+    "word": "EMBER",
+    "name": "Ignara",
+    "description": "Wakes a dying fire from a single glowing coal."
+  },
+  {
+    "word": "FROST",
+    "name": "Frigora",
+    "description": "Coats any surface in glittering ice."
+  },
+  {
+    "word": "STORM",
+    "name": "Tempestra",
+    "description": "Calls thunderclouds into a closed room."
+  },
+  {
+    "word": "SHADE",
+    "name": "Umbrae",
+    "description": "Folds darkness around you like a cloak."
+  },
+  {
+    "word": "SPARK",
+    "name": "Scintilla",
+    "description": "A flick of light that startles and reveals."
+  },
+  {
+    "word": "CHARM",
+    "name": "Venerus",
+    "description": "Makes the caster briefly impossible to dislike."
+  },
+  {
+    "word": "GLOOM",
+    "name": "Tenebra",
+    "description": "Dims every lantern within a mile."
+  },
+  {
+    "word": "FLAME",
+    "name": "Pyrelle",
+    "description": "Shapes fire into a small dancing creature."
+  },
+  {
+    "word": "WHIRL",
+    "name": "Ventrix",
+    "description": "Spins air into a whirlwind that carries messages."
+  },
+  {
+    "word": "STONE",
+    "name": "Petrava",
+    "description": "Hardens skin or cloth to granite."
+  },
+  {
+    "word": "RIVER",
+    "name": "Fluvian",
+    "description": "Draws a stream out of dry ground."
+  },
+  {
+    "word": "DREAM",
+    "name": "Somnari",
+    "description": "Slips a gentle dream into a sleeper's mind."
+  },
+  {
+    "word": "GHOST",
+    "name": "Manesca",
+    "description": "Lets you speak with a lingering echo."
+  },
+  {
+    "word": "TRUTH",
+    "name": "Veridel",
+    "description": "Turns a candle flame blue near a lie."
+  },
+  {
+    "word": "LUNAR",
+    "name": "Selenne",
+    "description": "Gathers moonlight into a pocket-sized lantern."
+  },
+  {
+    "word": "BLOOM",
+    "name": "Florenza",
+    "description": "Coaxes seeds into flower within seconds."
+  },
+  {
+    "word": "GLASS",
+    "name": "Vitrelle",
+    "description": "Turns water or stone briefly transparent."
+  },
+  {
+    "word": "TRACE",
+    "name": "Vestiga",
+    "description": "Reveals the footprints of whoever passed last."
+  },
+  {
+    "word": "SWIFT",
+    "name": "Celera",
+    "description": "Quickens your steps to a blur."
+  },
+  {
+    "word": "RENEW",
+    "name": "Renovia",
+    "description": "Knits cracked or broken things whole."
+  },
+  {
+    "word": "CLOAK",
+    "name": "Occulta",
+    "description": "Hides a doorway so it looks like plain wall."
+  },
+  {
+    "word": "OCEAN",
+    "name": "Maraxis",
+    "description": "Rolls a wave across any floor."
+  },
+  {
+    "word": "THORN",
+    "name": "Spinara",
+    "description": "Raises a hedge of briars to block a path."
+  },
+  {
+    "word": "OMENS",
+    "name": "Augura",
+    "description": "Reads tomorrow in ash and tea leaves."
+  },
+  {
+    "word": "SHAPE",
+    "name": "Morphael",
+    "description": "Reshapes the caster into an animal for a few minutes."
+  },
+  {
+    "word": "RUNES",
+    "name": "Runara",
+    "description": "Writes glowing symbols that hang in the air."
+  },
+  {
+    "word": "QUIET",
+    "name": "Silenta",
+    "description": "Muffles all sound inside a chalk circle."
+  },
+  {
+    "word": "FLOAT",
+    "name": "Aerelis",
+    "description": "Lifts you an inch above the ground."
+  },
+  {
+    "word": "BRAVE",
+    "name": "Audacia",
+    "description": "Steadies shaking hands and a racing heart."
+  },
+  {
+    "word": "LIGHT",
+    "name": "Lucida",
+    "description": "Conjures a bright orb that follows you."
+  }
+]
