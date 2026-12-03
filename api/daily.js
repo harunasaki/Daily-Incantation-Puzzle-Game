@@ -1,0 +1,1 @@
+const {getWords,makeToken,dateInSingapore,dailyIndex}=require("../lib/words");module.exports=(req,res)=>{try{const w=getWords(),date=dateInSingapore();res.setHeader("Cache-Control","no-store");res.status(200).json({puzzleId:makeToken("d",date,dailyIndex(date,w.length)),date})}catch(e){res.status(500).json({error:e.message})}};
